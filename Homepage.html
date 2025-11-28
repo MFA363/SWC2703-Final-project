@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portal Incidina Newsletters</title>
+    <link href="css/Homepage.css" rel="stylesheet">
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-blue bg-dark">
+      <a class="navbar-brand" href="Homepage.html">Portal Incidina Newsletter</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav mr-auto">
+          <li class="nav-item active">
+            <a class="nav-link" href="Login_page.html">Login <span class="sr-only">(current)</span></a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="Club.html">Clubs</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="Club.html" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            News
+            </a>
+            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <a class="dropdown-item" href="Admin.html">Club's News</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <section>
+      <div class="jumbotron text-center mt-2">
+        <div class="container">
+          <div class="row">
+            <div class="col-12">
+              <h1>UPTM Club Information Portal (PIN)</h1>
+              <p>Where student can keep up about the news, activities, and events that any clubs in UPTM host and open for other students want to join. You can also check out what clubs are available in UPTM. The Button below to take you to UPTM main page.</p>
+              <p><a class="btn btn-primary btn-lg" href="https://www.uptm.edu.my/index.php" role="button">UPTM Main Page</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="row">
+          <div class="col-12 text-center">
+            <h1>What we have</h1>
+            <p>This portal for students, lecturers, and club communitties of UPTM to have an easy form of information sharing and not to miss any events.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container mt-2">
+        <div class="row">
+          <div class="col-md-4 col-12">
+            <ul class="list-unstyled">
+              <li class="media">
+                <div class="media-body">
+                  <h5 class="mt-0 mb-1">Club's News</h5>
+                  This is where you can get any annoucements, information, and club's active status.
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-4 col-12">
+            <ul class="list-unstyled">
+              <li class="media">
+                <div class="media-body">
+                  <h5 class="mt-0 mb-1">Club's Activities</h5>
+                  Where you can get the latest activities that are actives and made by the clubs in UPTM that are active, open, or on-going.
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="col-md-4 col-12">
+            <ul class="list-unstyled">
+              <li class="media">
+                <div class="media-body">
+                  <h5 class="mt-0 mb-1">Events</h5>
+                  Where clubs in UPTM open and host events that other can either participate or awares. This where club can post event that will happen, on-going, or gather students' engagements.  
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <hr>
+    <section>
+      <div class="container">
+        <div class="row">
+          <div class="col-12 text-center">
+            <h1>About PIN</h1>
+            <p>Portal Incidina Newsletter is independent website where UPTM is the target. This website is not under UPTM juridiction but still follow the code of ethics and will keep UPTM's reputation in mind while operating. The button below for UPTM Student portal.</p>
+            <a role="button" type="button" class="btn btn-success" href="https://www.uptm.edu.my/index.php/students/student-portal">UPTM STUDENT PORTAL</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <hr>
+    <div class="section">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 col-12">
+            <h3 class="text-center">Problems? Contact infomations</h3>
+            <address class="text-center">
+              <strong>UNIVERSITI POLY-TECH MALAYSIA</strong><br>
+              JALAN 6/91,TAMAN SHAMELIN PERKASA,<br>
+              56100, CHERAS, KUALA LUMPUR<br>
+              <abbr title="Phone">General line:</abbr> (+60) 3 9206 9700<br>
+			<abbr title="Enquiry">Enquiry Email:</abbr> enquiry@uptm.edu.my
+            </address>
+          </div>
+       <div class="col-md-4 col-12">
+    <h3 class="text-center">NEWSLETTER</h3>
+    <form id="newsletterForm" onsubmit="return false;">
+        <div class="form-group col-12">
+            <input type="email" name="email" class="form-control" id="exampleInputEmail1" placeholder="Enter email" required>
+            <button type="button" onclick="subscribeNewsletter()" class="btn btn-dark mt-2">Subscribe</button>
+        </div>
+    </form>
+</div>
+        </div>
+      </div>
+    </div>
+    <hr>
+    <footer class="text-center">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <p>Copyright © MFA. All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="js/jquery-3.4.1.min.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap-4.4.1.js"></script> 
+	  <script>
+     async function subscribeNewsletter() {
+    const email = document.getElementById('exampleInputEmail1').value;
+    const formData = new FormData();
+    formData.append('action', 'subscribe');
+    formData.append('email', email);
+
+    const res = await fetch('api.php', { method: 'POST', body: formData });
+    const data = await res.json();
+    alert(data.msg);
+}   
+		  function subscribeNewsletter() {
+    const emailInput = document.getElementById('exampleInputEmail1');
+    const email = emailInput.value.trim();
+
+    if (!email) {
+        alert("Please enter an email address.");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append('action', 'subscribe');
+    formData.append('email', email);
+
+
+    fetch('api.php', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        alert(data.msg);
+        
+        if (data.ok) {
+            emailInput.value = '';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert("An error occurred. Please check your connection.");
+    });
+}
+    </script>
+  </body>
+</html>

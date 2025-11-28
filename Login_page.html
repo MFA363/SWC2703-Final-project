@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Registration</title>
+    <style type="text/css">
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #6DEFDA;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .title {
+            color: #008080; 
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            background-color: #ffffff;
+            border: 1px solid #DFDE3C;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block; margin-bottom: 8px; font-weight: bold; color: #282323;
+        }
+        .form-group input[type="text"],
+        .form-group input[type="password"] {
+            width: 100%; padding: 10px; box-sizing: border-box;
+            border: 1px solid #ccc; border-radius: 4px; font-size: 14px;
+        }
+        .radio-group { margin-top: 10px; display: flex; gap: 20px; }
+        .radio-option { display: flex; align-items: center; cursor: pointer; }
+        .radio-option input { margin-right: 8px; }
+        .form-buttons {
+            display: flex; justify-content: space-between; margin-top: 25px;
+        }
+        .form-buttons input {
+            padding: 10px 25px; cursor: pointer; border: none;
+            border-radius: 4px; font-size: 16px; color: white;
+            transition: background 0.3s;
+        }
+        #login { background-color: #008080; }
+        #login:hover { background-color: #006666; }
+        #register { background-color: #DFDE3C; color: #333; }
+        #register:hover { background-color: #c9c82b; }
+    </style>
+</head>
+<body>
+
+    <h1 class="title">Login Registration Form</h1>
+
+    <!-- Notice action is empty string to prevent standard submit -->
+    <form class="form-container" onsubmit="return false;">
+
+        <div class="form-group">
+            <label for="ID">ID:</label>
+            <input type="text" name="ID" id="ID" placeholder="Enter Student ID" required />
+        </div>
+		
+        <div class="form-group">
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password" placeholder="Enter Password" required />
+        </div>
+
+        <div class="form-group">
+            <label for="studentName">Name (For Registering):</label>
+            <input type="text" name="studentName" id="studentName" placeholder="Full Name" />
+        </div>
+
+        <div class="form-group">
+            <label>Access as:</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="role" value="student" checked />
+                    <span>Student</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="role" value="admin" />
+                    <span>Administrator</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-buttons">
+            <input type="button" id="login" value="Access" />
+            <input type="button" id="register" value="Register" />
+        </div>
+
+    </form>
+
+    <script>
+    const API_URL = 'API.php';
+
+    document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById('login').addEventListener('click', () => sendData('login'));
+        document.getElementById('register').addEventListener('click', () => sendData('register'));
+    });
+
+    async function sendData(actionType) {
+        const form = document.querySelector('.form-container');
+        const formData = new FormData(form);
+        formData.append('action', actionType);
+
+        try {
+             fetch('API.php?action=login', { 
+                method: 'POST',
+                body: formData
+            });
+            
+            // Check if response is valid JSON
+            const result = await response.json();
+
+            if (result.ok) {
+                alert(result.msg);
+                if (actionType === 'login') {
+                    if (result.role === 'admin') {
+                        window.location.href = 'Admin.html';
+                    } else {
+                        window.location.href = 'Homepage.html';
+                    }
+                }
+            } else {
+                alert("Error: " + result.msg);
+            }
+        } 
+    }
+    </script>
+</body>
+</html>

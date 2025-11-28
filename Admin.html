@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Admin Dashboard - PIN</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css">
+    
+    <style>
+        body { background-color: #f4f6f9; }
+        .page-header {
+            background-color: #68D642; padding: 20px; border-radius: 8px;
+            color: white; margin-bottom: 20px; border-left: 10px solid #008080;
+        }
+        .admin-card {
+            background: white; border-top: 3px solid #CA1316;
+            border-radius: 5px; padding: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="Homepage.html">PIN Admin Portal</a>
+            <button class="btn btn-outline-light btn-sm" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div id="adminContent">
+            
+            <div class="page-header d-flex justify-content-between align-items-center">
+                <h3>Manage Clubs</h3>
+                <button class="btn btn-light text-dark font-weight-bold" onclick="openClubModal()">+ Add Club</button>
+            </div>
+            <div class="admin-card mb-5">
+                <table class="table table-hover" id="clubsTable">
+                    <thead class="thead-light"><tr><th>Name</th><th>Shortcode</th><th>Contact</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <!-- EVENTS SECTION -->
+            <div class="page-header d-flex justify-content-between align-items-center" style="background-color: #0053a0;">
+                <h3>Manage Events</h3>
+                <button class="btn btn-light text-dark font-weight-bold" onclick="openEventModal()">+ Add Event</button>
+            </div>
+            <div class="admin-card">
+                <table class="table table-hover" id="eventsTable">
+                    <thead class="thead-light"><tr><th>Date</th><th>Title</th><th>Club</th><th>Actions</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal fade" id="clubModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="clubForm">
+                    <div class="modal-header bg-dark text-white"><h5 class="modal-title">Club Details</h5><button type="button" class="close text-white" data-dismiss="modal">&times;</button></div>
+                    <div class="modal-body">
+                        <input type="hidden" name="id" id="c_id">
+                        <input class="form-control mb-2" name="name" id="c_name" placeholder="Club Name" required>
+                        <input class="form-control mb-2" name="shortcode" id="c_shortcode" placeholder="Shortcode">
+                        <textarea class="form-control mb-2" name="description" id="c_desc" placeholder="Description"></textarea>
+                        <input class="form-control mb-2" name="contact_email" id="c_email" placeholder="Email">
+                        <input class="form-control" name="contact_phone" id="c_phone" placeholder="Phone">
+                    </div>
+                    <div class="modal-footer"><button type="submit" class="btn btn-primary">Save</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="eventModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="eventForm">
+                    <div class="modal-header bg-dark text-white"><h5 class="modal-title">Event Details</h5><button type="button" class="close text-white" data-dismiss="modal">&times;</button></div>
+                    <div class="modal-body">
+                        <input type="hidden" name="id" id="e_id">
+                        <input class="form-control mb-2" name="title" id="e_title" placeholder="Event Title" required>
+                        <select class="form-control mb-2" name="club_id" id="e_club" required></select>
+                        <input type="date" class="form-control mb-2" name="event_date" id="e_date" required>
+                        <input class="form-control mb-2" name="location" id="e_loc" placeholder="Location">
+                        <textarea class="form-control" name="description" id="e_desc" placeholder="Description"></textarea>
+                    </div>
+                    <div class="modal-footer"><button type="submit" class="btn btn-primary">Save</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const API_URL = 'api.php'; 
+        let allClubs = [];
+
+        $(document).ready(function() {
+            loadClubs();
+            loadEvents();
+            
+            $('#clubForm').submit(function(e){
+                e.preventDefault();
+                submitData('club', $(this).serialize());
+            });
+
+            $('#eventForm').submit(function(e){
+                e.preventDefault();
+                submitData('event', $(this).serialize());
+            });
+        });
+
+        function logout() {
+            $.post(API_URL, { action: 'logout' }, function() {
+                window.location.href = 'Login_page.html';
+            });
+        }
+
+        function loadClubs() {
+            $.getJSON(API_URL, { action: 'list_clubs' }, function(res) {
+                if(!res.ok) {
+                    console.error("Error loading clubs:", res.msg);
+                    return;
+                }
+                allClubs = res.data;
+                let html = '';
+                res.data.forEach(c => {
+                    html += `<tr>
+                        <td><strong>${esc(c.name)}</strong></td>
+                        <td>${esc(c.shortcode)}</td>
+                        <td>${esc(c.contact_email)}</td>
+                        <td>
+                            <button class="btn btn-sm btn-info" onclick='editClub(${JSON.stringify(c)})'>Edit</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteItem('club', ${c.id})">Delete</button>
+                        </td>
+                    </tr>`;
+                });
+                $('#clubsTable tbody').html(html);
+            });
+        }
+
+        function loadEvents() {
+            $.getJSON(API_URL, { action: 'list_events' }, function(res) {
+                if(!res.ok) {
+                    console.error("Error loading events:", res.msg);
+                    return;
+                }
+                let html = '';
+                res.data.forEach(e => {
+                    html += `<tr>
+                        <td>${e.event_date}</td>
+                        <td><strong>${esc(e.title)}</strong></td>
+                        <td>${esc(e.club_name)}</td>
+                        <td>
+                            <button class="btn btn-sm btn-info" onclick='editEvent(${JSON.stringify(e)})'>Edit</button>
+                            <button class="btn btn-sm btn-danger" onclick="deleteItem('event', ${e.id})">Delete</button>
+                        </td>
+                    </tr>`;
+                });
+                $('#eventsTable tbody').html(html);
+            });
+        }
+
+        window.openClubModal = function() {
+            $('#clubForm')[0].reset(); $('#c_id').val('');
+            $('#clubModal').modal('show');
+        }
+
+        window.editClub = function(c) {
+            $('#c_id').val(c.id); $('#c_name').val(c.name);
+            $('#c_shortcode').val(c.shortcode); $('#c_desc').val(c.description);
+            $('#c_email').val(c.contact_email); $('#c_phone').val(c.contact_phone);
+            $('#clubModal').modal('show');
+        }
+
+        window.openEventModal = function() {
+            $('#eventForm')[0].reset(); $('#e_id').val('');
+            let opts = '';
+            allClubs.forEach(c => opts += `<option value="${c.id}">${esc(c.name)}</option>`);
+            $('#e_club').html(opts);
+            $('#eventModal').modal('show');
+        }
+
+        window.editEvent = function(e) {
+            $('#e_id').val(e.id); $('#e_title').val(e.title);
+            $('#e_date').val(e.event_date); $('#e_loc').val(e.location);
+            $('#e_desc').val(e.description);
+            let opts = '';
+            allClubs.forEach(c => opts += `<option value="${c.id}" ${c.id == e.club_id ? 'selected' : ''}>${esc(c.name)}</option>`);
+            $('#e_club').html(opts);
+            $('#eventModal').modal('show');
+        }
+
+        function submitData(type, data) {
+            const id = type === 'club' ? $('#c_id').val() : $('#e_id').val();
+            const action = id ? `update_${type}` : `add_${type}`;
+            
+            $.post(`${API_URL}?action=${action}`, data, function(res) {
+                if(res.ok) {
+                    $(`#${type}Modal`).modal('hide');
+                    type === 'club' ? loadClubs() : loadEvents();
+                } else {
+                    alert(res.msg);
+                }
+            }, 'json');
+        }
+
+        window.deleteItem = function(type, id) {
+            if(confirm(`Delete this ${type}?`)) {
+                $.post(API_URL, { action: `delete_${type}`, id: id }, function(res){
+                    if(res.ok) { type === 'club' ? loadClubs() : loadEvents(); }
+                    else alert(res.msg);
+                }, 'json');
+            }
+        }
+
+        function esc(str) {
+            return str ? str.replace(/[&<>'"]/g, tag => ({'&':'&amp;','<':'&lt;','>':'&gt;','\'':'&#39;','"':'&quot;'}[tag])) : '';
+        }
+    </script>
+</body>
+</html>
